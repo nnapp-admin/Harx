@@ -6,6 +6,7 @@ import NeonStrings from './NeonStrings';
 import { ARTICLES } from './data/articlesData';
 import TheSyntheticCrowd, { SECTIONS_TOC as SYNTHETIC_CROWD_TOC } from './articles/TheSyntheticCrowd';
 import TheChatbotEraIsEnding, { SECTIONS_TOC as CHATBOT_ERA_TOC } from './articles/TheChatbotEraIsEnding';
+import BeyondThePhone, { SECTIONS_TOC as BEYOND_THE_PHONE_TOC } from './articles/BeyondThePhone';
 
 const ArticleReader = () => {
   const { slug } = useParams();
@@ -19,7 +20,12 @@ const ArticleReader = () => {
   const scrollBarRef = useRef(null);
   const article = ARTICLES.find((a) => a.slug === slug) || ARTICLES[0];
   const currentSlug = article.slug;
-  const currentToc = currentSlug === 'the-chatbot-era-is-ending' ? CHATBOT_ERA_TOC : SYNTHETIC_CROWD_TOC;
+  const currentToc =
+    currentSlug === 'beyond-the-phone'
+      ? BEYOND_THE_PHONE_TOC
+      : currentSlug === 'the-chatbot-era-is-ending'
+      ? CHATBOT_ERA_TOC
+      : SYNTHETIC_CROWD_TOC;
 
   // Scroll to top and reset active TOC section when article changes
   useEffect(() => {
@@ -206,7 +212,9 @@ const ArticleReader = () => {
 
         {/* Main Editorial Text Column */}
         <main className="reader-content-column">
-          {currentSlug === 'the-chatbot-era-is-ending' ? (
+          {currentSlug === 'beyond-the-phone' ? (
+            <BeyondThePhone />
+          ) : currentSlug === 'the-chatbot-era-is-ending' ? (
             <TheChatbotEraIsEnding />
           ) : (
             <TheSyntheticCrowd />
@@ -847,6 +855,61 @@ const ArticleReader = () => {
           border-color: rgba(244, 63, 94, 0.4);
           background: rgba(244, 63, 94, 0.05);
           color: var(--rose);
+        }
+
+        .ascii-diagram-card {
+          background: var(--bg-alt);
+          border: 1px solid var(--border);
+          padding: 1.2rem 1.4rem;
+          border-radius: 14px;
+          margin: 1.6rem 0 2rem;
+          font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+          font-size: 0.82rem;
+          line-height: 1.45;
+          color: var(--text);
+          overflow-x: auto;
+          white-space: pre;
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme='light'] .ascii-diagram-card {
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ── Article Figures & Infographics ───────────────────── */
+        .article-figure-card {
+          margin: 2.5rem 0;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 18px;
+          overflow: hidden;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+          transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .article-figure-card:hover {
+          border-color: rgba(244, 63, 94, 0.4);
+          box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .article-figure-img {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-bottom: 1px solid var(--border);
+          background: #ffffff;
+        }
+
+        .article-figure-caption {
+          padding: 1.1rem 1.5rem;
+          font-size: 0.88rem;
+          line-height: 1.62;
+          color: var(--text-secondary);
+          background: var(--card-glass);
+        }
+
+        .article-figure-caption strong {
+          color: var(--text);
         }
 
         /* ── Tables ────────────────────────────────────────────── */

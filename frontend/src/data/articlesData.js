@@ -1,5 +1,20 @@
 export const ARTICLES = [
   {
+    id: 'beyond-the-phone',
+    slug: 'beyond-the-phone',
+    title: 'Beyond the Phone',
+    fullTitle: 'Beyond the Phone: What It Would Take to Build an Emergency Wearable Network for Women in India',
+    subtitle: 'A Conceptual Investigation into Resilient Emergency Hardware & Network Architecture',
+    lead: 'A conceptual investigation — for founders, engineers, product leaders, investors, policymakers, and police-technology professionals — examining what it would actually take to build a multi-bearer emergency wearable network in India.',
+    category: 'Hardware & Infrastructure',
+    date: 'October 2026',
+    readTime: '24 min read',
+    tags: ['Hardware Architecture', 'Public Safety', 'IoT Networks', 'Emergency Systems', 'India Infrastructure', 'Privacy Engineering'],
+    excerpt: 'Smartphones are excellent general-purpose computers and mediocre emergency-only devices. An in-depth investigation into what it would take to build a resilient, multi-bearer emergency wearable network for women in India — from RF and GNSS physics to ERSS 112 ingestion, DoT M2M regulations, and DPDP compliance.',
+    author: 'Harshit',
+    authorRole: 'AI Engineer & Systems Builder',
+  },
+  {
     id: 'the-synthetic-crowd',
     slug: 'the-synthetic-crowd',
     title: 'The Synthetic Crowd',
