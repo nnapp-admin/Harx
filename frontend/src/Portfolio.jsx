@@ -21,20 +21,10 @@ import StarlookImage from './assets/Starlook.jpg';
 import DecodeImage from './assets/19decode.jpg';
 import FacilityImage from './assets/Facility19.jpg';
 import PostgirlImage from './assets/Postgirl.jpg';
-import AstronomicaImage from './assets/Astronomica.jpg';
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const PROJECTS = [
-  {
-    title: 'Astronomica',
-    description:
-      'AI-powered SAT preparation platform featuring retrieval-augmented generation (RAG), custom knowledge bases, adaptive practice modules, and intelligent student performance evaluation.',
-    tags: ['Next.js', 'AWS', 'RAG', 'Custom KB', 'Agentic AI'],
-    link: 'https://student.astronomica.ai/',
-    status: 'complete',
-    image: AstronomicaImage,
-  },
   {
     title: 'Scribing',
     description:
