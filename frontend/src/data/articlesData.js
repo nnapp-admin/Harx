@@ -1,5 +1,20 @@
 export const ARTICLES = [
   {
+    id: 'when-wall-street-sneezes',
+    slug: 'when-wall-street-sneezes',
+    title: 'When Wall Street Sneezes, Does Mumbai Catch a Cold?',
+    fullTitle: 'When Wall Street Sneezes, Does Mumbai Catch a Cold? An Anatomy of the U.S.–India Market Link',
+    subtitle: 'How U.S. technology stocks — and the AI capital cycle behind them — transmit into Indian equities',
+    lead: 'An analytical investigation into how U.S. technology stocks — and the AI capital cycle behind them — transmit into Indian equities. Distinguishes carefully between documented fact, statistical regularity, plausible mechanism, and speculation.',
+    category: 'Markets & Macro',
+    date: 'November 2026',
+    readTime: '20 min read',
+    tags: ['Indian Equities', 'AI Capex', 'FPI Flows', 'Nifty IT', 'NVIDIA', 'Macro Transmission'],
+    excerpt: 'NVIDIA does not operate the Indian stock exchange, yet its developments ripple from Santa Clara to Mumbai. An anatomy of the seven distinct transmission channels — from FPI flows, GIFT Nifty, and the rupee to hyperscaler capex and Indian IT earnings — separating documented data from market narrative.',
+    author: 'Harshit',
+    authorRole: 'AI Engineer & Systems Builder',
+  },
+  {
     id: 'beyond-the-phone',
     slug: 'beyond-the-phone',
     title: 'Beyond the Phone',

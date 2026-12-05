@@ -7,6 +7,14 @@ import { ARTICLES } from './data/articlesData';
 import TheSyntheticCrowd, { SECTIONS_TOC as SYNTHETIC_CROWD_TOC } from './articles/TheSyntheticCrowd';
 import TheChatbotEraIsEnding, { SECTIONS_TOC as CHATBOT_ERA_TOC } from './articles/TheChatbotEraIsEnding';
 import BeyondThePhone, { SECTIONS_TOC as BEYOND_THE_PHONE_TOC } from './articles/BeyondThePhone';
+import WhenWallStreetSneezes, { SECTIONS_TOC as WALL_STREET_MUMBAI_TOC } from './articles/WhenWallStreetSneezes';
+
+const ARTICLE_REGISTRY = {
+  'when-wall-street-sneezes': { Component: WhenWallStreetSneezes, toc: WALL_STREET_MUMBAI_TOC },
+  'beyond-the-phone': { Component: BeyondThePhone, toc: BEYOND_THE_PHONE_TOC },
+  'the-chatbot-era-is-ending': { Component: TheChatbotEraIsEnding, toc: CHATBOT_ERA_TOC },
+  'the-synthetic-crowd': { Component: TheSyntheticCrowd, toc: SYNTHETIC_CROWD_TOC },
+};
 
 const ArticleReader = () => {
   const { slug } = useParams();
@@ -20,12 +28,9 @@ const ArticleReader = () => {
   const scrollBarRef = useRef(null);
   const article = ARTICLES.find((a) => a.slug === slug) || ARTICLES[0];
   const currentSlug = article.slug;
-  const currentToc =
-    currentSlug === 'beyond-the-phone'
-      ? BEYOND_THE_PHONE_TOC
-      : currentSlug === 'the-chatbot-era-is-ending'
-      ? CHATBOT_ERA_TOC
-      : SYNTHETIC_CROWD_TOC;
+  const activeEntry = ARTICLE_REGISTRY[currentSlug] || ARTICLE_REGISTRY['the-synthetic-crowd'];
+  const currentToc = activeEntry.toc;
+  const ActiveArticleComponent = activeEntry.Component;
 
   // Scroll to top and reset active TOC section when article changes
   useEffect(() => {
@@ -212,13 +217,7 @@ const ArticleReader = () => {
 
         {/* Main Editorial Text Column */}
         <main className="reader-content-column">
-          {currentSlug === 'beyond-the-phone' ? (
-            <BeyondThePhone />
-          ) : currentSlug === 'the-chatbot-era-is-ending' ? (
-            <TheChatbotEraIsEnding />
-          ) : (
-            <TheSyntheticCrowd />
-          )}
+          <ActiveArticleComponent />
 
           {/* Reader Footer Navigation */}
           <footer className="reader-footer-nav">
